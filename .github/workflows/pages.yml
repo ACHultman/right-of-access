@@ -1,0 +1,71 @@
+name: Pages
+
+# Builds the web app from main and deploys it to GitHub Pages. Then checks
+# the live site: it serves this commit, it carries the policy that stops it
+# from sending anything, and the browser tests pass against it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The deploy is the same code the tests pass on.
+      - run: npm test
+      - run: npm run site
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  verify:
+    name: Check the deployed site
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: The live site serves this commit, with its policy
+        run: node scripts/check-deployed.mjs "${{ needs.deploy.outputs.url }}" "$GITHUB_SHA"
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: The browser tests, against the live site
+        env:
+          BASE_URL: ${{ needs.deploy.outputs.url }}
+        run: npm run e2e

@@ -1,0 +1,27 @@
+name: Report an error
+description: A date, a section number or a sentence in the app or the letters is wrong.
+labels: ["accuracy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. An error in a tool like this matters.
+        Please do not put your own personal information, or a real letter, in this issue. It is public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: The sentence, date or section, and where you saw it (which step, which law).
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What it should say
+      description: If you know. A link to the statute section or the regulator's page helps most.
+  - type: input
+    id: dates
+    attributes:
+      label: For a wrong date
+      description: The law, the day sent, the day received, and the date the tool gave.
+      placeholder: "BC PIPA, sent 2027-01-04, received 2027-01-04, tool said 2027-02-16"

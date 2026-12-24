@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ACHultman/right-of-access",
+  "title": "Right Of Access",
+  "description": "Draft a Canadian personal-data access request, compute the legal deadline, track what is overdue.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/ACHultman/right-of-access#install",
+  "repository": {
+    "url": "https://github.com/ACHultman/right-of-access",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/ACHultman/right-of-access/releases/download/v0.1.0/right-of-access-0.1.0.mcpb",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

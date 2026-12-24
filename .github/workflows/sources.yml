@@ -1,0 +1,56 @@
+name: Sources
+
+# Every legal statement in the app is a passage quoted from a statute or a
+# regulator's page. Once a week this fetches each source again and checks
+# that each passage is still there. If one is not, the law or the guidance
+# may have changed, and an issue is opened (or the open one is updated).
+on:
+  schedule:
+    - cron: "23 15 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: A cited source has changed or cannot be reached
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Fetch every source and look for each quoted passage
+        id: check
+        # bash named outright, so the step fails when the check fails and not only when tee does.
+        shell: bash
+        run: node scripts/check-sources.mjs --markdown "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the issue
+        if: failure() && steps.check.outcome == 'failure'
+        run: |
+          {
+            cat "$RUNNER_TEMP/report.md"
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/body.md"
+          gh label create source-drift --repo "$GITHUB_REPOSITORY" --color B60205 --description "A cited passage is missing from its source" 2>/dev/null || true
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label source-drift --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --label source-drift --body-file "$RUNNER_TEMP/body.md"
+          fi
+      - name: Close the issue once every passage is found again
+        if: success()
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label source-drift --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "Every quoted passage was found again in run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          fi

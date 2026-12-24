@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing may be fetched from anywhere, not even from this site, once the page has loaded: connect-src 'none'. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Write a request for the personal information a Canadian company or government office holds about you, and work out the legal deadline for the answer. Everything stays in your browser.">
+<title>Right of Access</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" id="skip" href="#main">Skip to the main content</a>
+<header class="site">
+  <a class="brand" id="brand" href="#/">Right of Access</a>
+  <nav aria-label="Sections"><ul id="nav-list"></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+  <h1>Right of Access</h1>
+  <p>This tool needs JavaScript. It runs entirely in your browser and sends nothing anywhere.</p>
+</main>
+<p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+<footer class="site">
+  <p><span id="legal-notice">This is legal information, not legal advice, and I am an engineer, not a lawyer.</span> <a id="report-error" href="https://github.com/ACHultman/right-of-access/issues/new?template=error.yml" rel="noopener noreferrer">Report an error</a></p>
+</footer>
+<pre id="print-sheet" aria-hidden="true"></pre>
+</body>
+</html>

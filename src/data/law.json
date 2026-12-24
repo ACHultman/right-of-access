@@ -1,0 +1,544 @@
+{
+  "schema": 1,
+  "readOn": "2026-12-24",
+  "note": "Every legal statement the app makes points at an entry in `statements`. Each quote is copied from the source and is re-checked against the live source by scripts/check-sources.mjs. Change a number here and test/law-data.test.ts fails unless the quoted text still supports it.",
+  "sources": {
+    "pipeda": {
+      "title": "Personal Information Protection and Electronic Documents Act, S.C. 2000, c. 5",
+      "short": "PIPEDA",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/P-8.6/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-8.6.xml",
+      "currentTo": "2026-03-31",
+      "readOn": "2026-12-24"
+    },
+    "pipeda_bc_order": {
+      "title": "Organizations in the Province of British Columbia Exemption Order, SOR/2004-220",
+      "short": "SOR/2004-220",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2004-220/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2004-220.xml",
+      "currentTo": "2025-07-24",
+      "readOn": "2026-12-24"
+    },
+    "privacy_act": {
+      "title": "Privacy Act, R.S.C. 1985, c. P-21",
+      "short": "Privacy Act",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/P-21/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/P-21.xml",
+      "currentTo": "2026-11-29",
+      "readOn": "2026-12-24"
+    },
+    "privacy_regs": {
+      "title": "Privacy Regulations, SOR/83-508",
+      "short": "Privacy Regulations",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-83-508/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-83-508.xml",
+      "currentTo": "2026-07-21",
+      "readOn": "2026-12-24"
+    },
+    "privacy_ext2": {
+      "title": "Privacy Act Extension Order, No. 2, SOR/89-206",
+      "short": "SOR/89-206",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-89-206/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-89-206.xml",
+      "currentTo": "2025-07-25",
+      "readOn": "2026-12-24"
+    },
+    "privacy_ext3": {
+      "title": "Privacy Act Extension Order, No. 3, SOR/2021-174",
+      "short": "SOR/2021-174",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2021-174/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/regulations/SOR-2021-174.xml",
+      "currentTo": "2025-07-25",
+      "readOn": "2026-12-24"
+    },
+    "interp_fed": {
+      "title": "Interpretation Act, R.S.C. 1985, c. I-21",
+      "short": "Interpretation Act (Canada)",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/I-21/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/I-21.xml",
+      "currentTo": "2025-07-24",
+      "readOn": "2026-12-24"
+    },
+    "holidays_act": {
+      "title": "Holidays Act, R.S.C. 1985, c. H-5",
+      "short": "Holidays Act",
+      "publisher": "Justice Canada, Justice Laws Website",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/H-5/",
+      "fetch": "https://raw.githubusercontent.com/justicecanada/laws-lois-xml/main/eng/acts/H-5.xml",
+      "currentTo": "2025-07-25",
+      "readOn": "2026-12-24"
+    },
+    "bc_pipa": {
+      "title": "Personal Information Protection Act, S.B.C. 2003, c. 63",
+      "short": "BC PIPA",
+      "publisher": "King's Printer for British Columbia, BC Laws",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03063_01",
+      "fetch": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/03063_01",
+      "currentTo": "2026-12-15",
+      "readOn": "2026-12-24"
+    },
+    "bc_fippa": {
+      "title": "Freedom of Information and Protection of Privacy Act, R.S.B.C. 1996, c. 165",
+      "short": "BC FIPPA",
+      "publisher": "King's Printer for British Columbia, BC Laws",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96165_00_multi",
+      "fetch": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96165_00_multi",
+      "currentTo": "2026-12-15",
+      "readOn": "2026-12-24"
+    },
+    "bc_interp": {
+      "title": "Interpretation Act, R.S.B.C. 1996, c. 238",
+      "short": "Interpretation Act (BC)",
+      "publisher": "King's Printer for British Columbia, BC Laws",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96238_01",
+      "fetch": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96238_01",
+      "currentTo": "2026-12-15",
+      "readOn": "2026-12-24"
+    },
+    "bc_day_act": {
+      "title": "British Columbia Day Act, R.S.B.C. 1996, c. 34",
+      "short": "British Columbia Day Act",
+      "publisher": "King's Printer for British Columbia, BC Laws",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96034_01",
+      "fetch": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96034_01",
+      "currentTo": "2026-12-15",
+      "readOn": "2026-12-24"
+    },
+    "bc_family_day": {
+      "title": "Family Day Regulation, B.C. Reg. 149/2012",
+      "short": "B.C. Reg. 149/2012",
+      "publisher": "King's Printer for British Columbia, BC Laws",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/149_2012",
+      "fetch": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/149_2012",
+      "currentTo": "",
+      "readOn": "2026-12-24"
+    },
+    "opc_business": {
+      "title": "Accessing your personal information: businesses",
+      "short": "OPC guidance (businesses)",
+      "publisher": "Office of the Privacy Commissioner of Canada",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/accessing-personal-information/api_bus/",
+      "fetch": "https://www.priv.gc.ca/en/privacy-topics/accessing-personal-information/api_bus/",
+      "currentTo": "2026-06-18",
+      "readOn": "2026-12-24"
+    },
+    "opc_government": {
+      "title": "Accessing your personal information: federal government",
+      "short": "OPC guidance (federal government)",
+      "publisher": "Office of the Privacy Commissioner of Canada",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/accessing-personal-information/api_gov/",
+      "fetch": "https://www.priv.gc.ca/en/privacy-topics/accessing-personal-information/api_gov/",
+      "currentTo": "2026-06-18",
+      "readOn": "2026-12-24"
+    },
+    "opc_complaint": {
+      "title": "Report a concern or file a privacy complaint",
+      "short": "OPC complaint page",
+      "publisher": "Office of the Privacy Commissioner of Canada",
+      "url": "https://www.priv.gc.ca/en/report-a-concern/",
+      "fetch": "https://www.priv.gc.ca/en/report-a-concern/",
+      "currentTo": "2026-12-02",
+      "readOn": "2026-12-24"
+    },
+    "opc_provincial": {
+      "title": "Provincial laws that may apply instead of PIPEDA",
+      "short": "OPC guidance (provincial laws)",
+      "publisher": "Office of the Privacy Commissioner of Canada",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/r_o_p/prov-pipeda/",
+      "fetch": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/r_o_p/prov-pipeda/",
+      "currentTo": "2020-05-11",
+      "readOn": "2026-12-24"
+    },
+    "tbs_form": {
+      "title": "Personal Information Request Form (TBS/SCT 350-58)",
+      "short": "TBS form 350-58",
+      "publisher": "Treasury Board of Canada Secretariat",
+      "url": "https://www.canada.ca/en/treasury-board-secretariat/corporate/forms/350-58.html",
+      "fetch": "https://www.canada.ca/en/treasury-board-secretariat/corporate/forms/350-58.html",
+      "currentTo": "2025-05-05",
+      "readOn": "2026-12-24"
+    },
+    "oipc_records": {
+      "title": "How do I request records?",
+      "short": "OIPC BC guidance (requesting records)",
+      "publisher": "Office of the Information and Privacy Commissioner for British Columbia",
+      "url": "https://www.oipc.bc.ca/for-the-public/how-do-i-request-records/",
+      "fetch": "https://www.oipc.bc.ca/for-the-public/how-do-i-request-records/",
+      "currentTo": "",
+      "readOn": "2026-12-24"
+    },
+    "oipc_review": {
+      "title": "How do I request a review?",
+      "short": "OIPC BC guidance (reviews)",
+      "publisher": "Office of the Information and Privacy Commissioner for British Columbia",
+      "url": "https://www.oipc.bc.ca/for-the-public/how-do-i-request-a-review/",
+      "fetch": "https://www.oipc.bc.ca/for-the-public/how-do-i-request-a-review/",
+      "currentTo": "",
+      "readOn": "2026-12-24"
+    },
+    "oipc_complaint": {
+      "title": "How do I make a complaint?",
+      "short": "OIPC BC guidance (complaints)",
+      "publisher": "Office of the Information and Privacy Commissioner for British Columbia",
+      "url": "https://www.oipc.bc.ca/for-the-public/how-do-i-make-a-complaint/",
+      "fetch": "https://www.oipc.bc.ca/for-the-public/how-do-i-make-a-complaint/",
+      "currentTo": "",
+      "readOn": "2026-12-24"
+    },
+    "bc_foi": {
+      "title": "Submit a Personal Freedom of Information Request",
+      "short": "BC government FOI page",
+      "publisher": "Government of British Columbia",
+      "url": "https://www2.gov.bc.ca/gov/content/governments/about-the-bc-government/open-government/open-information/freedom-of-information/personal-information-request",
+      "fetch": "https://www2.gov.bc.ca/gov/content/governments/about-the-bc-government/open-government/open-information/freedom-of-information/personal-information-request",
+      "currentTo": "2026-03-11",
+      "readOn": "2026-12-24"
+    }
+  },
+  "statements": {
+    "pipeda.applies_commercial": { "source": "pipeda", "cite": "s. 4(1)(a)", "quote": "the organization collects, uses or discloses in the course of commercial activities; or" },
+    "pipeda.applies_employee": { "source": "pipeda", "cite": "s. 4(1)(b)", "quote": "is about an employee of, or an applicant for employment with, the organization and that the organization collects, uses or discloses in connection with the operation of a federal work, undertaking or business." },
+    "pipeda.not_government": { "source": "pipeda", "cite": "s. 4(2)(a)", "quote": "any government institution to which the Privacy Act applies;" },
+    "pipeda.fwub": { "source": "pipeda", "cite": "s. 2(1), \"federal work, undertaking or business\"", "quote": "means any work, undertaking or business that is within the legislative authority of Parliament." },
+    "pipeda.fwub_bank": { "source": "pipeda", "cite": "s. 2(1), \"federal work, undertaking or business\", (g)", "quote": "a bank or an authorized foreign bank as defined in section 2 of the Bank Act;" },
+    "pipeda.fwub_air": { "source": "pipeda", "cite": "s. 2(1), \"federal work, undertaking or business\", (e)", "quote": "aerodromes, aircraft or a line of air transportation;" },
+    "pipeda.fwub_radio": { "source": "pipeda", "cite": "s. 2(1), \"federal work, undertaking or business\", (f)", "quote": "a radio broadcasting station;" },
+    "pipeda.principle": { "source": "pipeda", "cite": "Schedule 1, clause 4.9", "quote": "Upon request, an individual shall be informed of the existence, use, and disclosure of his or her personal information and shall be given access to that information." },
+    "pipeda.access": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.1", "quote": "Upon request, an organization shall inform an individual whether or not the organization holds personal information about the individual." },
+    "pipeda.account": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.1", "quote": "In addition, the organization shall provide an account of the use that has been made or is being made of this information and an account of the third parties to which it has been disclosed." },
+    "pipeda.account_may": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.3", "quote": "the organization shall provide a list of organizations to which it may have disclosed information about the individual." },
+    "pipeda.understandable": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.4", "quote": "The requested information shall be provided or made available in a form that is generally understandable." },
+    "pipeda.identity": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.2", "quote": "An individual may be required to provide sufficient information to permit an organization to provide an account of the existence, use, and disclosure of personal information. The information provided shall only be used for this purpose." },
+    "pipeda.cost": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.4", "quote": "An organization shall respond to an individual's request within a reasonable time and at minimal or no cost to the individual." },
+    "pipeda.cost_notice": { "source": "pipeda", "cite": "s. 8(6)", "quote": "An organization may respond to an individual's request at a cost to the individual only if" },
+    "pipeda.correction": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.5", "quote": "When an individual successfully demonstrates the inaccuracy or incompleteness of personal information, the organization shall amend the information as required." },
+    "pipeda.correction_unresolved": { "source": "pipeda", "cite": "Schedule 1, clause 4.9.6", "quote": "When a challenge is not resolved to the satisfaction of the individual, the substance of the unresolved challenge shall be recorded by the organization." },
+    "pipeda.officer": { "source": "pipeda", "cite": "Schedule 1, clause 4.8.2(a)", "quote": "the name or title, and the address, of the person who is accountable for the organization's policies and practices and to whom complaints or inquiries can be forwarded;" },
+    "pipeda.written": { "source": "pipeda", "cite": "s. 8(1)", "quote": "A request under clause 4.9 of Schedule 1 must be made in writing." },
+    "pipeda.limit": { "source": "pipeda", "cite": "s. 8(3)", "quote": "An organization shall respond to a request with due diligence and in any case not later than thirty days after receipt of the request." },
+    "pipeda.extension": { "source": "pipeda", "cite": "s. 8(4)(a)", "quote": "for a maximum of thirty days if" },
+    "pipeda.extension_format": { "source": "pipeda", "cite": "s. 8(4)(b)", "quote": "for the period that is necessary in order to be able to convert the personal information into an alternative format." },
+    "pipeda.extension_notice": { "source": "pipeda", "cite": "s. 8(4)", "quote": "the organization shall, no later than thirty days after the date of the request, send a notice of extension to the individual, advising them of the new time limit, the reasons for extending the time limit and of their right to make a complaint to the Commissioner in respect of the extension." },
+    "pipeda.deemed_refusal": { "source": "pipeda", "cite": "s. 8(5)", "quote": "If the organization fails to respond within the time limit, the organization is deemed to have refused the request." },
+    "pipeda.complaint": { "source": "pipeda", "cite": "s. 11(1)", "quote": "An individual may file with the Commissioner a written complaint against an organization for contravening a provision of Division 1" },
+    "pipeda.complaint_limit": { "source": "pipeda", "cite": "s. 11(3)", "quote": "A complaint that results from the refusal to grant a request under section 8 must be filed within six months, or any longer period that the Commissioner allows, after the refusal or after the expiry of the time limit for responding to the request, as the case may be." },
+    "pipeda_bc_order.exempt": { "source": "pipeda_bc_order", "cite": "s. 1", "quote": "An organization, other than a federal work, undertaking or business, to which the Personal Information Protection Act, S.B.C. 2003, c. 63, of the Province of British Columbia, applies is exempt from the application of Part 1 of the Personal Information Protection and Electronic Documents Act, in respect of the collection, use and disclosure of personal information that occurs within the Province of British Columbia." },
+
+    "opc.calendar_days": { "source": "opc_business", "cite": "\"How long should I expect the process to take?\"", "quote": "The organization is supposed to give you access to your personal information within 30 calendar days." },
+    "opc.where_to_send": { "source": "opc_business", "cite": "\"How do I ask for my personal information?\"", "quote": "Try to send your letter/email to the address the organization has designated for access requests or privacy issues if there is one" },
+    "opc.sample_letter": { "source": "opc_business", "cite": "sample letter", "quote": "Under section 4.9 of Schedule 1 of Canada's federal privacy legislation" },
+    "opc.resolve_first": { "source": "opc_complaint", "cite": "step 1", "quote": "Before filing a privacy complaint with the OPC, raise your privacy concern with the organization involved. If you have not done this, the OPC may not be able to accept your complaint." },
+    "opc.similar_provinces": { "source": "opc_provincial", "cite": "\"Provinces with privacy laws similar to PIPEDA\"", "quote": "Alberta, British Columbia (B.C.) and Quebec have their own private-sector privacy laws that have been deemed substantially similar to PIPEDA." },
+    "opc.cross_border": { "source": "opc_provincial", "cite": "\"Provinces with privacy laws similar to PIPEDA\"", "quote": "transactions involving personal information transferred across borders" },
+    "opc.fwub_examples": { "source": "opc_provincial", "cite": "\"Provinces with privacy laws similar to PIPEDA\"", "quote": "such as banks, telecommunications and transportation companies" },
+    "opc.territories": { "source": "opc_provincial", "cite": "\"Provinces with privacy laws similar to PIPEDA\"", "quote": "PIPEDA also applies to organizations in the Northwest Territories, Yukon and Nunavut" },
+    "opc.health_laws": { "source": "opc_provincial", "cite": "\"Provinces with substantially similar health information laws\"", "quote": "there are also four provincial health information laws that are considered substantially similar to PIPEDA" },
+    "opc.case_by_case": { "source": "opc_provincial", "cite": "Overview", "quote": "Determining which law applies must be done on a case-by-case basis." },
+
+    "pa.right": { "source": "privacy_act", "cite": "s. 12(1)", "quote": "has a right to and shall, on request, be given access to" },
+    "pa.right_other": { "source": "privacy_act", "cite": "s. 12(1)(b)", "quote": "any other personal information about the individual under the control of a government institution with respect to which the individual is able to provide sufficiently specific information on the location of the information as to render it reasonably retrievable by the government institution." },
+    "pa.present_in_canada": { "source": "privacy_ext2", "cite": "s. 2", "quote": "is hereby extended to include all individuals present in Canada to whom that right has not been extended previously." },
+    "pa.outside_canada": { "source": "privacy_ext3", "cite": "s. 1", "quote": "is extended to include all individuals outside Canada to whom that right has not been extended previously." },
+    "pa.written": { "source": "privacy_act", "cite": "s. 13(2)", "quote": "shall be made in writing to the government institution that has control of the information and shall provide sufficiently specific information on the location of the information as to render it reasonably retrievable by the government institution." },
+    "pa.form": { "source": "privacy_regs", "cite": "s. 8(1)", "quote": "shall be made by completing an Access to Personal Information Request Form in respect of" },
+    "pa.form_or_letter": { "source": "tbs_form", "cite": "introduction", "quote": "Alternatively, you may make a request via the ATIP Online Request Service (atip-aiprp.tbs-sct.gc.ca), or submit a request in writing to the government institution from which you are requesting personal information." },
+    "pa.limit": { "source": "privacy_act", "cite": "s. 14", "quote": "within thirty days after the request is received," },
+    "pa.extension": { "source": "privacy_act", "cite": "s. 15(a)", "quote": "a maximum of thirty days if" },
+    "pa.extension_format": { "source": "privacy_act", "cite": "s. 15(b)", "quote": "such period of time as is reasonable, if additional time is necessary for translation purposes or for the purposes of converting the personal information into an alternative format," },
+    "pa.extension_notice": { "source": "privacy_act", "cite": "s. 15", "quote": "by giving notice of the extension and the length of the extension to the individual who made the request within thirty days after the request is received, which notice shall contain a statement that the individual has a right to make a complaint to the Privacy Commissioner about the extension." },
+    "pa.deemed_refusal": { "source": "privacy_act", "cite": "s. 16(3)", "quote": "within the time limits set out in this Act, the head of the institution shall, for the purposes of this Act, be deemed to have refused to give access." },
+    "pa.correction": { "source": "privacy_act", "cite": "s. 12(2)(a)", "quote": "request correction of the personal information where the individual believes there is an error or omission therein;" },
+    "pa.correction_after_access": { "source": "privacy_act", "cite": "s. 12(2)", "quote": "Every individual who is given access under paragraph (1)(a) to personal information that has been used, is being used or is available for use for an administrative purpose is entitled to" },
+    "pa.correction_notation": { "source": "privacy_act", "cite": "s. 12(2)(b)", "quote": "require that a notation be attached to the information reflecting any correction requested but not made; and" },
+    "pa.correction_form": { "source": "privacy_regs", "cite": "s. 11(1)", "quote": "the individual may forward to the appropriate officer a Correction Request Form in respect of each personal information bank containing the information" },
+    "pa.correction_limit": { "source": "privacy_regs", "cite": "s. 11(2) and (4)", "quote": "within thirty days after the receipt by the appropriate officer of the Correction Request Form forwarded by the individual," },
+    "pa.complaint": { "source": "privacy_act", "cite": "s. 29(1)(b)", "quote": "from individuals who have been refused access to personal information requested under subsection 12(1);" },
+    "pa.complaint_correction": { "source": "privacy_act", "cite": "s. 29(1)(c)", "quote": "that corrections of personal information requested under paragraph 12(2)(a) are being refused without justification;" },
+    "pa.complaint_written": { "source": "privacy_act", "cite": "s. 30", "quote": "A complaint under this Act shall be made to the Privacy Commissioner in writing unless the Commissioner authorizes otherwise." },
+    "opc.gov_form": { "source": "opc_government", "cite": "\"How do I ask for my personal information?\"", "quote": "Direct it to the Access to Information and Privacy Coordinator of the institution holding the information." },
+    "opc.gov_free": { "source": "opc_government", "cite": "\"Does it cost anything to access my personal information?\"", "quote": "There is no charge to apply for personal information under the Privacy Act." },
+
+    "interp_fed.holiday_roll": { "source": "interp_fed", "cite": "s. 26", "quote": "Where the time limited for the doing of a thing expires or falls on a holiday, the thing may be done on the day next following that is not a holiday." },
+    "interp_fed.after": { "source": "interp_fed", "cite": "s. 27(5)", "quote": "Where anything is to be done within a time after, from, of or before a specified day, the time does not include that day." },
+    "interp_fed.months": { "source": "interp_fed", "cite": "s. 28(c)", "quote": "including in the last month counted under paragraph (a) the day that has the same calendar number as the specified day or, if that month has no day with that number, the last day of that month." },
+    "interp_fed.holiday": { "source": "interp_fed", "cite": "s. 35(1), \"holiday\"", "quote": "means any of the following days, namely, Sunday; New Year's Day; Good Friday; Easter Monday; Christmas Day; the birthday or the day fixed by proclamation for the celebration of the birthday of the reigning Sovereign; Victoria Day; Canada Day; the first Monday in September, designated Labour Day; National Day for Truth and Reconciliation, which is observed on September 30; Remembrance Day; any day appointed by proclamation to be observed as a day of general prayer or mourning or day of public rejoicing or thanksgiving;" },
+    "interp_fed.holiday_provincial": { "source": "interp_fed", "cite": "s. 35(1), \"holiday\", (a)", "quote": "in any province, any day appointed by proclamation of the lieutenant governor of the province to be observed as a public holiday" },
+    "holidays_act.canada_day": { "source": "holidays_act", "cite": "s. 2", "quote": "When July 1 is a Sunday, July 2 is a legal holiday" },
+    "holidays_act.remembrance_day": { "source": "holidays_act", "cite": "s. 3", "quote": "November 11, being the day in the year 1918 on which the Great War was triumphantly concluded by an armistice, is a legal holiday" },
+    "holidays_act.victoria_day": { "source": "holidays_act", "cite": "s. 4", "quote": "The first Monday immediately preceding May 25 is a legal holiday" },
+
+    "pipa.applies": { "source": "bc_pipa", "cite": "s. 3(1)", "quote": "Subject to this section, this Act applies to every organization." },
+    "pipa.organization": { "source": "bc_pipa", "cite": "s. 1, \"organization\"", "quote": "includes a person, an unincorporated association, a trade union, a trust or a not for profit organization" },
+    "pipa.not_federal": { "source": "bc_pipa", "cite": "s. 3(2)(c)", "quote": "use or disclosure of personal information, if the federal Act applies to the collection, use or disclosure of the personal information;" },
+    "pipa.day": { "source": "bc_pipa", "cite": "s. 1, \"day\"", "quote": "\"day\" does not include a holiday or a Saturday;" },
+    "pipa.officer": { "source": "bc_pipa", "cite": "s. 4(3)", "quote": "An organization must designate one or more individuals to be responsible for ensuring that the organization complies with this Act." },
+    "pipa.officer_public": { "source": "bc_pipa", "cite": "s. 4(5)", "quote": "the position name or title of each individual designated under subsection (3) or delegated under subsection (4), and" },
+    "pipa.access": { "source": "bc_pipa", "cite": "s. 23(1)(a)", "quote": "the individual's personal information under the control of the organization;" },
+    "pipa.use": { "source": "bc_pipa", "cite": "s. 23(1)(b)", "quote": "has been and is being used by the organization;" },
+    "pipa.disclosure": { "source": "bc_pipa", "cite": "s. 23(1)(c)", "quote": "the names of the individuals and organizations to whom the personal information referred to in paragraph (a) has been disclosed by the organization." },
+    "pipa.correction": { "source": "bc_pipa", "cite": "s. 24(1)", "quote": "An individual may request an organization to correct an error or omission in the personal information that is" },
+    "pipa.correction_send": { "source": "bc_pipa", "cite": "s. 24(2)(b)", "quote": "send the corrected personal information to each organization to which the personal information was disclosed by the organization during the year before the date the correction was made." },
+    "pipa.correction_annotate": { "source": "bc_pipa", "cite": "s. 24(3)", "quote": "must annotate the personal information under its control with the correction that was requested but not made." },
+    "pipa.written": { "source": "bc_pipa", "cite": "s. 27", "quote": "the individual must make a written request that provides sufficient detail to enable the organization, with a reasonable effort, to identify the individual and the personal information or correction being sought." },
+    "pipa.limit": { "source": "bc_pipa", "cite": "s. 29(1)(a)", "quote": "30 days after receiving the applicant's request, or" },
+    "pipa.extension": { "source": "bc_pipa", "cite": "s. 31(1)", "quote": "An organization may extend the time for responding to a request under section 23 for up to an additional 30 days or, with the commissioner's permission, for a longer period if" },
+    "pipa.extension_tell": { "source": "bc_pipa", "cite": "s. 31(2)(b)", "quote": "the time when a response from the organization can be expected, and" },
+    "pipa.clock_pause": { "source": "bc_pipa", "cite": "s. 29(2)", "quote": "If an organization asks the commissioner under section 37 for authorization to disregard a request, the 30 days referred to in subsection (1) of this section does not include the period" },
+    "pipa.fee_employee": { "source": "bc_pipa", "cite": "s. 32(1)", "quote": "An organization must not charge an individual a fee respecting employee personal information concerning the individual." },
+    "pipa.fee": { "source": "bc_pipa", "cite": "s. 32(2)", "quote": "minimal fee for access to the individual's personal information that is not employee personal information concerning the individual." },
+    "pipa.fee_estimate": { "source": "bc_pipa", "cite": "s. 32(3)(a)", "quote": "must give the applicant a written estimate of the fee before providing the service, and" },
+    "pipa.extension_reason": { "source": "bc_pipa", "cite": "s. 31(2)(a)", "quote": "the reason for the extension," },
+    "pipa.review": { "source": "bc_pipa", "cite": "s. 46(1)", "quote": "may ask the commissioner to conduct a review of the resulting decision, act or failure to act of the organization." },
+    "pipa.review_limit": { "source": "bc_pipa", "cite": "s. 47(2)(a)", "quote": "30 days of the date on which the person making the request is notified of the circumstances on which the request is based, or" },
+    "pipa.review_no_limit": { "source": "bc_pipa", "cite": "s. 47(3)(a)", "quote": "a failure by an organization to respond within a required time period established by this Act, or" },
+
+    "fippa.public_body": { "source": "bc_fippa", "cite": "Schedule 1, \"public body\"", "quote": "a ministry of the government of British Columbia, including, for certainty, the Office of the Premier," },
+    "fippa.local_public_body": { "source": "bc_fippa", "cite": "Schedule 1, \"local public body\"", "quote": "a local government body," },
+    "fippa.day": { "source": "bc_fippa", "cite": "Schedule 1, \"day\"", "quote": "\"day\" does not include a holiday or a Saturday;" },
+    "fippa.right": { "source": "bc_fippa", "cite": "s. 4(1)", "quote": "has a right of access to a record in the custody or under the control of a public body, including a record containing personal information about the applicant." },
+    "fippa.written": { "source": "bc_fippa", "cite": "s. 5(1)(a)", "quote": "provides enough detail to enable an experienced employee of the public body, with a reasonable effort, to identify the record sought," },
+    "fippa.copy": { "source": "bc_fippa", "cite": "s. 5(2)", "quote": "The applicant may ask for a copy of the record or ask to examine the record." },
+    "fippa.limit": { "source": "bc_fippa", "cite": "s. 7(1)", "quote": "the head of a public body must respond not later than 30 days after receiving a request described in section 5 (1)." },
+    "fippa.clock_pause": { "source": "bc_fippa", "cite": "s. 7(3)", "quote": "If the head of a public body asks the commissioner under section 43 for authorization to disregard a request, the 30 days referred to in subsection (1) do not include the period" },
+    "fippa.transfer": { "source": "bc_fippa", "cite": "s. 11(3)(b)", "quote": "not later than 30 days after the request is received by that public body, unless this time limit is extended under section 10." },
+    "fippa.extension": { "source": "bc_fippa", "cite": "s. 10(1)", "quote": "The head of a public body may extend the time for responding to a request for up to 30 days if one or more of the following apply:" },
+    "fippa.extension_consent": { "source": "bc_fippa", "cite": "s. 10(1.1)", "quote": "the head of a public body may extend the time for responding to the applicant's request by the period to which the applicant has consented." },
+    "fippa.extension_commissioner": { "source": "bc_fippa", "cite": "s. 10(2)", "quote": "with the permission of the commissioner, the head of a public body may extend the time for responding to a request as follows:" },
+    "fippa.extension_tell": { "source": "bc_fippa", "cite": "s. 10(3)(b)", "quote": "when a response can be expected, and" },
+    "fippa.extension_reason": { "source": "bc_fippa", "cite": "s. 10(3)(a)", "quote": "the reason for the extension," },
+    "fippa.assist": { "source": "bc_fippa", "cite": "s. 6(1)", "quote": "The head of a public body must make every reasonable effort to assist applicants and to respond without delay to each applicant openly, accurately and completely." },
+    "fippa.no_fee": { "source": "bc_fippa", "cite": "s. 75(3)", "quote": "Subsection (1) does not apply to a request for the applicant's own personal information." },
+    "fippa.correction": { "source": "bc_fippa", "cite": "s. 29(1)", "quote": "may request the head of the public body to correct the information." },
+    "fippa.correction_annotate": { "source": "bc_fippa", "cite": "s. 29(2)", "quote": "the head of the public body must annotate the information with the correction that was requested but not made." },
+    "fippa.complaint_correction": { "source": "bc_fippa", "cite": "s. 42(2)(d)", "quote": "a correction of personal information requested under section 29 (1) has been refused without justification, and" },
+    "fippa.review": { "source": "bc_fippa", "cite": "s. 52(1)", "quote": "may ask the commissioner to review any decision, act or failure to act" },
+    "fippa.review_limit": { "source": "bc_fippa", "cite": "s. 53(2)(a)", "quote": "30 days after the person asking for the review is notified of the decision, or" },
+    "fippa.deemed_refusal": { "source": "bc_fippa", "cite": "s. 53(3)", "quote": "The failure of the head of a public body to respond in time to a request for access to a record is to be treated as a decision to refuse access to the record, but the time limit in subsection (2) (a) for delivering a request for review does not apply." },
+
+    "bc_interp.count": { "source": "bc_interp", "cite": "s. 25.2(2)(a)", "quote": "if the reference day is before the period, by counting forward from and including the day after the reference day;" },
+    "bc_interp.holiday_a": { "source": "bc_interp", "cite": "s. 29, \"holiday\", (a)", "quote": "Sunday, Christmas Day, Good Friday and Easter Monday," },
+    "bc_interp.holiday_b": { "source": "bc_interp", "cite": "s. 29, \"holiday\", (b)", "quote": "Canada Day, Victoria Day, British Columbia Day, Labour Day, National Day for Truth and Reconciliation, Remembrance Day, Family Day and New Year's Day," },
+    "bc_interp.holiday_c": { "source": "bc_interp", "cite": "s. 29, \"holiday\", (c)", "quote": "December 26, and" },
+    "bc_interp.holiday_d": { "source": "bc_interp", "cite": "s. 29, \"holiday\", (d)", "quote": "a day set by the Parliament of Canada or by the Legislature, or appointed by proclamation of the Governor General or the Lieutenant Governor, to be observed as a day of general prayer or mourning, a day of public rejoicing or thanksgiving, a day for celebrating the birthday of the reigning Sovereign, or as a public holiday;" },
+    "bc_day_act.date": { "source": "bc_day_act", "cite": "s. 1", "quote": "The first Monday of August is a legal holiday to be observed as \"British Columbia Day\"." },
+    "bc_family_day.date": { "source": "bc_family_day", "cite": "s. 1", "quote": "The third Monday of February is to be observed as \"Family Day\"." },
+
+    "oipc.business_days": { "source": "oipc_records", "cite": "\"Steps to follow when requesting records\"", "quote": "The law says that they have 30 business days in which to respond." },
+    "oipc.no_response": { "source": "oipc_records", "cite": "\"Steps to follow when requesting records\"", "quote": "If you do not receive a response within 30 business days, you can contact the Commissioner's office and request a review of a public body or organization's failure to respond to your request for records." },
+    "oipc.review_window": { "source": "oipc_review", "cite": "\"How to request a review\"", "quote": "You have 30 business days to request a review by our office, starting from the date the public body or organization responded to your request." },
+    "oipc.review_free": { "source": "oipc_review", "cite": "\"How to request a review\"", "quote": "There is no fee for requesting a review by the Commissioner." },
+    "oipc.review_documents": { "source": "oipc_review", "cite": "\"How to request a review\"", "quote": "A copy of your original request for records; and" },
+    "oipc.complaint_first": { "source": "oipc_complaint", "cite": "\"What to do if you have a complaint\"", "quote": "Give the public body or organization at least 30 business days to respond." },
+    "bc_foi.no_fee": { "source": "bc_foi", "cite": "page text", "quote": "There are no fees to make a personal information request." }
+  },
+  "links": {
+    "opc_complaint_form": { "label": "OPC online complaint form", "url": "https://services.priv.gc.ca/plainte-complaint/en/triage", "checkedOn": "2026-12-24" },
+    "opc_complaint_page": { "label": "OPC: report a concern or file a privacy complaint", "url": "https://www.priv.gc.ca/en/report-a-concern/", "checkedOn": "2026-12-24" },
+    "opc_find_regulator": { "label": "OPC: provincial and territorial privacy laws and oversight", "url": "https://www.priv.gc.ca/en/about-the-opc/what-we-do/provincial-and-territorial-collaboration/provincial-and-territorial-privacy-laws-and-oversight/", "checkedOn": "2026-12-24" },
+    "oipc_form": { "label": "OIPC BC complaint and request for review form", "url": "https://www.oipc.bc.ca/forms/individuals/complaint-and-request-for-review/", "checkedOn": "2026-12-24" },
+    "oipc_review_page": { "label": "OIPC BC: how do I request a review?", "url": "https://www.oipc.bc.ca/for-the-public/how-do-i-request-a-review/", "checkedOn": "2026-12-24" },
+    "oipc_complaint_page": { "label": "OIPC BC: how do I make a complaint?", "url": "https://www.oipc.bc.ca/for-the-public/how-do-i-make-a-complaint/", "checkedOn": "2026-12-24" },
+    "atip_online": { "label": "Government of Canada ATIP Online Request Service", "url": "https://atip-aiprp.tbs-sct.gc.ca/en/Home/Privacy", "checkedOn": "2026-12-24" },
+    "tbs_form": { "label": "Personal Information Request Form (TBS/SCT 350-58)", "url": "https://www.canada.ca/en/treasury-board-secretariat/corporate/forms/350-58.html", "checkedOn": "2026-12-24" },
+    "bc_foi_personal": { "label": "BC government: submit a personal FOI request (ministries only)", "url": "https://www2.gov.bc.ca/gov/content/governments/about-the-bc-government/open-government/open-information/freedom-of-information/personal-information-request", "checkedOn": "2026-12-24" }
+  },
+  "regulators": {
+    "opc": { "name": "Office of the Privacy Commissioner of Canada", "short": "OPC", "form": "opc_complaint_form", "guide": "opc_complaint_page" },
+    "oipc_bc": { "name": "Office of the Information and Privacy Commissioner for British Columbia", "short": "OIPC BC", "form": "oipc_form", "guide": "oipc_review_page" }
+  },
+  "regimes": {
+    "pipeda": {
+      "source": "pipeda",
+      "name": "Personal Information Protection and Electronic Documents Act",
+      "short": "PIPEDA",
+      "recipient": "Privacy Officer",
+      "regulator": "opc",
+      "calendar": "federal",
+      "wants": { "copy": "right", "use": "right", "disclosure": "right" },
+      "wantsBasis": ["pipeda.access", "pipeda.account"],
+      "written": ["pipeda.written", "opc.sample_letter"],
+      "officer": ["pipeda.officer", "opc.where_to_send"],
+      "fee": { "rule": "minimal", "basis": ["pipeda.cost", "pipeda.cost_notice"] },
+      "access": {
+        "days": 30, "dayType": "calendar", "basis": ["pipeda.limit", "opc.calendar_days"],
+        "counting": ["interp_fed.after", "interp_fed.holiday_roll"],
+        "extension": { "days": 30, "basis": ["pipeda.extension"], "notice": { "days": 30, "from": "request", "basis": ["pipeda.extension_notice"] }, "longer": ["pipeda.extension_format"] },
+        "deemedRefusal": ["pipeda.deemed_refusal"]
+      },
+      "correction": {
+        "days": 30, "dayType": "calendar", "basis": ["pipeda.correction", "pipeda.written", "pipeda.limit"],
+        "counting": ["interp_fed.after", "interp_fed.holiday_roll"],
+        "extension": { "days": 30, "basis": ["pipeda.extension"], "notice": { "days": 30, "from": "request", "basis": ["pipeda.extension_notice"] }, "longer": ["pipeda.extension_format"] },
+        "deemedRefusal": ["pipeda.deemed_refusal"],
+        "unclear": "pipeda_correction_limit"
+      },
+      "recourse": {
+        "kind": "complaint",
+        "basis": ["pipeda.complaint"],
+        "afterNoResponse": { "limit": { "months": 6 }, "basis": ["pipeda.complaint_limit", "interp_fed.months"] },
+        "afterResponse": { "limit": { "months": 6 }, "basis": ["pipeda.complaint_limit", "interp_fed.months"] },
+        "first": ["opc.resolve_first"]
+      }
+    },
+    "privacy_act": {
+      "source": "privacy_act",
+      "name": "Privacy Act",
+      "short": "Privacy Act",
+      "recipient": "Access to Information and Privacy Coordinator",
+      "regulator": "opc",
+      "calendar": "federal",
+      "wants": { "copy": "right", "use": "records", "disclosure": "records" },
+      "wantsBasis": ["pa.right", "pa.right_other"],
+      "written": ["pa.written", "pa.form", "pa.form_or_letter"],
+      "officer": ["opc.gov_form"],
+      "fee": { "rule": "none", "basis": ["opc.gov_free"] },
+      "access": {
+        "days": 30, "dayType": "calendar", "basis": ["pa.limit"],
+        "counting": ["interp_fed.after", "interp_fed.holiday_roll"],
+        "extension": { "days": 30, "basis": ["pa.extension"], "notice": { "days": 30, "from": "receipt", "basis": ["pa.extension_notice"] }, "longer": ["pa.extension_format"] },
+        "deemedRefusal": ["pa.deemed_refusal"]
+      },
+      "correction": {
+        "days": 30, "dayType": "calendar", "basis": ["pa.correction", "pa.correction_after_access", "pa.correction_form", "pa.correction_limit"],
+        "counting": ["interp_fed.after", "interp_fed.holiday_roll"],
+        "extension": null,
+        "deemedRefusal": []
+      },
+      "recourse": {
+        "kind": "complaint",
+        "basis": ["pa.complaint", "pa.complaint_correction", "pa.complaint_written"],
+        "afterNoResponse": { "limit": null, "basis": [], "unclear": "privacy_act_complaint_limit" },
+        "afterResponse": { "limit": null, "basis": [], "unclear": "privacy_act_complaint_limit" },
+        "first": ["opc.resolve_first"]
+      }
+    },
+    "bc_pipa": {
+      "source": "bc_pipa",
+      "name": "Personal Information Protection Act (British Columbia)",
+      "short": "BC PIPA",
+      "recipient": "Privacy Officer",
+      "regulator": "oipc_bc",
+      "calendar": "bc",
+      "wants": { "copy": "right", "use": "right", "disclosure": "right" },
+      "wantsBasis": ["pipa.access", "pipa.use", "pipa.disclosure"],
+      "written": ["pipa.written"],
+      "officer": ["pipa.officer", "pipa.officer_public"],
+      "fee": { "rule": "minimal", "basis": ["pipa.fee", "pipa.fee_employee"] },
+      "access": {
+        "days": 30, "dayType": "business", "basis": ["pipa.limit", "pipa.day", "oipc.business_days"],
+        "counting": ["bc_interp.count", "bc_interp.holiday_a", "bc_interp.holiday_b", "bc_interp.holiday_c", "bc_interp.holiday_d"],
+        "extension": { "days": 30, "basis": ["pipa.extension"], "notice": null, "longer": ["pipa.extension", "pipa.clock_pause"] },
+        "deemedRefusal": ["pipa.review_no_limit", "oipc.no_response"]
+      },
+      "correction": {
+        "days": 30, "dayType": "business", "basis": ["pipa.correction", "pipa.written", "pipa.limit", "pipa.day"],
+        "counting": ["bc_interp.count", "bc_interp.holiday_a", "bc_interp.holiday_b", "bc_interp.holiday_c", "bc_interp.holiday_d"],
+        "extension": null,
+        "deemedRefusal": ["pipa.review_no_limit"]
+      },
+      "recourse": {
+        "kind": "review",
+        "basis": ["pipa.review", "oipc.review_free"],
+        "afterNoResponse": { "limit": null, "basis": ["pipa.review_no_limit", "oipc.no_response"] },
+        "afterResponse": { "limit": { "days": 30, "dayType": "business" }, "basis": ["pipa.review_limit", "pipa.day", "oipc.review_window"] },
+        "first": ["oipc.review_documents", "oipc.complaint_first"]
+      }
+    },
+    "bc_fippa": {
+      "source": "bc_fippa",
+      "name": "Freedom of Information and Protection of Privacy Act (British Columbia)",
+      "short": "BC FIPPA",
+      "recipient": "Freedom of Information and Privacy Office",
+      "regulator": "oipc_bc",
+      "calendar": "bc",
+      "wants": { "copy": "right", "use": "records", "disclosure": "records" },
+      "wantsBasis": ["fippa.right", "fippa.copy"],
+      "written": ["fippa.written", "fippa.assist"],
+      "officer": [],
+      "fee": { "rule": "none", "basis": ["fippa.no_fee", "bc_foi.no_fee"] },
+      "access": {
+        "days": 30, "dayType": "business", "basis": ["fippa.limit", "fippa.day", "oipc.business_days"],
+        "counting": ["bc_interp.count", "bc_interp.holiday_a", "bc_interp.holiday_b", "bc_interp.holiday_c", "bc_interp.holiday_d"],
+        "extension": { "days": 30, "basis": ["fippa.extension"], "notice": null, "longer": ["fippa.extension_consent", "fippa.extension_commissioner", "fippa.clock_pause", "fippa.transfer"] },
+        "deemedRefusal": ["fippa.deemed_refusal", "oipc.no_response"]
+      },
+      "correction": {
+        "days": null, "dayType": "business", "basis": ["fippa.correction", "fippa.correction_annotate"],
+        "counting": [],
+        "extension": null,
+        "deemedRefusal": [],
+        "unclear": "fippa_correction_limit"
+      },
+      "recourse": {
+        "kind": "review",
+        "basis": ["fippa.review", "fippa.complaint_correction", "oipc.review_free"],
+        "afterNoResponse": { "limit": null, "basis": ["fippa.deemed_refusal", "oipc.no_response"] },
+        "afterResponse": { "limit": { "days": 30, "dayType": "business" }, "basis": ["fippa.review_limit", "fippa.day", "oipc.review_window"] },
+        "first": ["oipc.review_documents", "oipc.complaint_first"]
+      }
+    }
+  },
+  "calendars": {
+    "federal": {
+      "note": "Used only to move a last day that lands on a holiday to the next day that is not one. Saturday is not a holiday in this definition.",
+      "weekly": ["sunday"],
+      "basis": ["interp_fed.holiday", "interp_fed.holiday_provincial", "interp_fed.holiday_roll"],
+      "holidays": [
+        { "id": "new_year", "name": "New Year's Day", "rule": "fixed", "month": 1, "day": 1, "basis": ["interp_fed.holiday"] },
+        { "id": "good_friday", "name": "Good Friday", "rule": "easter", "offset": -2, "basis": ["interp_fed.holiday"] },
+        { "id": "easter_monday", "name": "Easter Monday", "rule": "easter", "offset": 1, "basis": ["interp_fed.holiday"] },
+        { "id": "victoria_day", "name": "Victoria Day", "rule": "monday_before", "month": 5, "day": 25, "basis": ["interp_fed.holiday", "holidays_act.victoria_day"] },
+        { "id": "canada_day", "name": "Canada Day", "rule": "fixed_not_sunday", "month": 7, "day": 1, "basis": ["interp_fed.holiday", "holidays_act.canada_day"] },
+        { "id": "labour_day", "name": "Labour Day", "rule": "nth_monday", "month": 9, "n": 1, "basis": ["interp_fed.holiday"] },
+        { "id": "truth_reconciliation", "name": "National Day for Truth and Reconciliation", "rule": "fixed", "month": 9, "day": 30, "basis": ["interp_fed.holiday"] },
+        { "id": "thanksgiving", "name": "Thanksgiving Day", "rule": "nth_monday", "month": 10, "n": 2, "basis": ["interp_fed.holiday"], "unclear": "thanksgiving_proclamation" },
+        { "id": "remembrance_day", "name": "Remembrance Day", "rule": "fixed", "month": 11, "day": 11, "basis": ["interp_fed.holiday", "holidays_act.remembrance_day"] },
+        { "id": "christmas", "name": "Christmas Day", "rule": "fixed", "month": 12, "day": 25, "basis": ["interp_fed.holiday"] }
+      ]
+    },
+    "bc": {
+      "note": "A \"day\" in BC PIPA and BC FIPPA is not a Saturday and not one of these.",
+      "weekly": ["saturday", "sunday"],
+      "basis": ["pipa.day", "fippa.day", "bc_interp.holiday_a", "bc_interp.holiday_b", "bc_interp.holiday_c", "bc_interp.holiday_d"],
+      "holidays": [
+        { "id": "new_year", "name": "New Year's Day", "rule": "fixed", "month": 1, "day": 1, "basis": ["bc_interp.holiday_b"] },
+        { "id": "family_day", "name": "Family Day", "rule": "nth_monday", "month": 2, "n": 3, "basis": ["bc_interp.holiday_b", "bc_family_day.date"] },
+        { "id": "good_friday", "name": "Good Friday", "rule": "easter", "offset": -2, "basis": ["bc_interp.holiday_a"] },
+        { "id": "easter_monday", "name": "Easter Monday", "rule": "easter", "offset": 1, "basis": ["bc_interp.holiday_a"] },
+        { "id": "victoria_day", "name": "Victoria Day", "rule": "monday_before", "month": 5, "day": 25, "basis": ["bc_interp.holiday_b", "holidays_act.victoria_day"] },
+        { "id": "canada_day", "name": "Canada Day", "rule": "fixed_not_sunday", "month": 7, "day": 1, "basis": ["bc_interp.holiday_b", "holidays_act.canada_day"] },
+        { "id": "bc_day", "name": "British Columbia Day", "rule": "nth_monday", "month": 8, "n": 1, "basis": ["bc_interp.holiday_b", "bc_day_act.date"] },
+        { "id": "labour_day", "name": "Labour Day", "rule": "nth_monday", "month": 9, "n": 1, "basis": ["bc_interp.holiday_b", "interp_fed.holiday"] },
+        { "id": "truth_reconciliation", "name": "National Day for Truth and Reconciliation", "rule": "fixed", "month": 9, "day": 30, "basis": ["bc_interp.holiday_b", "interp_fed.holiday"] },
+        { "id": "thanksgiving", "name": "Thanksgiving Day", "rule": "nth_monday", "month": 10, "n": 2, "basis": ["bc_interp.holiday_d"], "unclear": "thanksgiving_proclamation" },
+        { "id": "remembrance_day", "name": "Remembrance Day", "rule": "fixed", "month": 11, "day": 11, "basis": ["bc_interp.holiday_b", "holidays_act.remembrance_day"] },
+        { "id": "christmas", "name": "Christmas Day", "rule": "fixed", "month": 12, "day": 25, "basis": ["bc_interp.holiday_a"] },
+        { "id": "december_26", "name": "December 26", "rule": "fixed", "month": 12, "day": 26, "basis": ["bc_interp.holiday_c"] }
+      ]
+    }
+  },
+  "supportedDates": { "from": "2024-01-01", "to": "2035-12-31", "why": "The holiday lists are the ones in force on the day I read the statutes. National Day for Truth and Reconciliation was not in the BC list before 2023, so I do not compute earlier dates." },
+  "unclear": [
+    "which_law_borders",
+    "which_law_outside_canada",
+    "receipt_date",
+    "federal_provincial_holidays",
+    "proclaimed_holidays",
+    "thanksgiving_proclamation",
+    "pipeda_correction_limit",
+    "pipeda_extension_notice_start",
+    "fippa_correction_limit",
+    "privacy_act_complaint_limit",
+    "privacy_act_form",
+    "clock_pauses",
+    "longer_extensions",
+    "statute_naming"
+  ]
+}
