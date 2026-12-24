@@ -29,7 +29,6 @@ jobs:
       # The deploy is the same code the tests pass on.
       - run: npm test
       - run: npm run site
-      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
