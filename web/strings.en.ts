@@ -156,6 +156,7 @@ export const ui: Record<string, string> = {
   "tracker.add.law": "The law it was made under",
   "tracker.add.law.hint": "Not sure? Use New request to work it out.",
   "tracker.add.save": "Add",
+  "tracker.manage": "Back up, move or delete",
   "tracker.export": "Export file",
   "tracker.exported": "Exported {count}.",
   "tracker.import": "Import file",

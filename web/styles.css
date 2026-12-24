@@ -55,6 +55,7 @@ a:hover { text-decoration-thickness: 2px; }
 .muted, .hint { color: var(--muted); }
 .hint { font-size: 0.93rem; margin: 0.15rem 0 0.4rem; display: block; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+input.visually-hidden:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
 .skip { position: absolute; left: -999rem; top: 0; background: var(--accent); color: var(--accent-text); padding: 0.6rem 1rem; z-index: 10; }
 .skip:focus { left: 0; }
 

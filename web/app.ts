@@ -583,13 +583,13 @@ async function tracker(): Promise<HTMLElement> {
     h("p", { class: "actions" }, h("a", { class: "button primary", href: "#/new" }, t("home.start"))),
     addForm,
     h("section", { class: "panel" },
-      h("h2", {}, t("tracker.export")),
+      h("h2", {}, t("tracker.manage")),
       h("div", { class: "actions" },
         button(t("tracker.export"), () => {
           download(`right-of-access-${today()}.json`, "application/json", serializeFile(requests, new Date()));
           announce(t("tracker.exported", { count: plural(requests.length, "home.summary.request", "home.summary.requests") }));
         }),
-        h("label", { for: "import-file", class: "button plain" }, t("tracker.import")), fileInput,
+        fileInput, h("label", { for: "import-file", class: "button plain" }, t("tracker.import")),
         button(t("tracker.ics"), () => {
           const open = sorted.filter(({ status }) => status.deadline.dueOn !== null && status.stage !== "answered" && status.stage !== "escalated");
           if (open.length === 0) { announce(t("tracker.ics.none")); return; }
