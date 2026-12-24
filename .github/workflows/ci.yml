@@ -125,14 +125,6 @@ jobs:
         with:
           node-version: 24
       - run: npm install -g npm@${{ matrix.npm }}
-      - name: Let git fetch this repository while it is private
-        # Does nothing for a public repository. Remove it once yours is.
-        env:
-          REPO_URL: github.com/${{ github.repository }}
-          TOKEN: ${{ github.token }}
-        run: |
-          git config --global url."https://x-access-token:${TOKEN}@${REPO_URL}".insteadOf "https://${REPO_URL}"
-          git config --global --add url."https://x-access-token:${TOKEN}@${REPO_URL}".insteadOf "ssh://git@${REPO_URL}"
       - name: npx from this commit, in an empty directory with an empty cache
         shell: bash
         env:
